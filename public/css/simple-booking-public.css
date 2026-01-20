@@ -2,3 +2,44 @@
  * All of the CSS for your public-facing functionality should be
  * included in this file.
  */
+
+.simple-booking-container {
+	max-width: 500px;
+	margin: 20px 0;
+}
+
+.simple-booking-container .form-group {
+	margin-bottom: 15px;
+}
+
+.simple-booking-container label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.simple-booking-container input,
+.simple-booking-container select {
+	width: 100%;
+	padding: 8px;
+	border: 1px solid #ccc;
+	box-sizing: border-box;
+}
+
+.booking-submit-btn {
+	background-color: #0073aa;
+	color: white;
+	padding: 10px 20px;
+	border: none;
+	cursor: pointer;
+	font-size: 14px;
+	margin-top: 10px;
+}
+
+.booking-submit-btn:hover {
+	background-color: #005a87;
+}
+
+#booking-message {
+	margin-top: 15px;
+}

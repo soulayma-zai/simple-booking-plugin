@@ -97,7 +97,37 @@ class Simple_Booking_Public {
 		 */
 
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/simple-booking-public.js', array( 'jquery' ), $this->version, false );
+		wp_localize_script( $this->plugin_name, 'simpleBookingData', array(
+			'ajaxurl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'simple_booking_nonce' ),
+		) );
 
+	}
+
+	/**
+	 * Register the shortcode for the booking form.
+	 *
+	 * @since    1.0.0
+	 */
+	public function register_shortcode() {
+		add_shortcode( 'simple_booking', array( $this, 'display_booking_form' ) );
+	}
+
+	/**
+	 * Display the booking form.
+	 *
+	 * @since    1.0.0
+	 */
+	public function display_booking_form() {
+		global $wp_query;
+		if ( isset( $wp_query->query_vars['simple_booking_form'] ) ) {
+			ob_start();
+			include plugin_dir_path( dirname( __FILE__ ) ) . 'public/partials/simple-booking-public-display.php';
+			return ob_get_clean();
+		}
+		ob_start();
+		include plugin_dir_path( dirname( __FILE__ ) ) . 'public/partials/simple-booking-public-display.php';
+		return ob_get_clean();
 	}
 
 }

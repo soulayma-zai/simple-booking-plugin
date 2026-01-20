@@ -100,4 +100,42 @@ class Simple_Booking_Admin {
 
 	}
 
+	/**
+	 * Add the admin menu and register settings.
+	 *
+	 * @since    1.0.0
+	 */
+	public function add_admin_menu() {
+		add_menu_page(
+			'Bookings',
+			'Bookings',
+			'manage_options',
+			'simple-booking',
+			array( $this, 'display_admin_page' ),
+			'dashicons-calendar-alt',
+			6
+		);
+	}
+
+	/**
+	 * Register plugin settings.
+	 *
+	 * @since    1.0.0
+	 */
+	public function register_settings() {
+		register_setting( 'simple_booking_settings', 'simple_booking_working_days' );
+		register_setting( 'simple_booking_settings', 'simple_booking_start_time' );
+		register_setting( 'simple_booking_settings', 'simple_booking_end_time' );
+		register_setting( 'simple_booking_settings', 'simple_booking_slot_duration' );
+	}
+
+	/**
+	 * Display the admin settings page.
+	 *
+	 * @since    1.0.0
+	 */
+	public function display_admin_page() {
+		include plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/simple-booking-admin-display.php';
+	}
+
 }

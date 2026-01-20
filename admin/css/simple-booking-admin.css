@@ -2,3 +2,16 @@
  * All of the CSS for your admin-specific functionality should be
  * included in this file.
  */
+
+.simple-booking-admin-page .form-table {
+	margin-top: 20px;
+}
+
+.simple-booking-admin-page .form-table input[type="checkbox"] {
+	margin-right: 5px;
+}
+
+.simple-booking-admin-page .form-table label {
+	margin-right: 15px;
+	display: inline-block;
+}

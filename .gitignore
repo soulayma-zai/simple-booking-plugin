@@ -1,0 +1,12 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+
+# Dependencies (if added later)
+node_modules/
+
+# WordPress files (never commit)
+wp-config.php
